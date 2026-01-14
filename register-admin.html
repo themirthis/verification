@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Register Admin</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eee;
+      display: flex;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      width: 320px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    button {
+      background: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h3>Register User (Admin)</h3>
+
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+
+  <select id="status">
+    <option value="lulus">Lulus</option>
+    <option value="tidak lulus">Tidak Lulus</option>
+  </select>
+
+  <button onclick="register()">Simpan</button>
+</div>
+
+<script>
+  function register() {
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+    const status = document.getElementById("status").value;
+
+    if (!username || !password) {
+      alert("Lengkapi data");
+      return;
+    }
+
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+    users.push({ username, password, status });
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("User berhasil disimpan");
+    document.getElementById("username").value = "";
+    document.getElementById("password").value = "";
+  }
+</script>
+
+</body>
+</html>
